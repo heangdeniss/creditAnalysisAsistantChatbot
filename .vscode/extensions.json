@@ -1,5 +1,6 @@
 {
     "recommendations": [
-        "google.geminicodeassist"
+        "google.geminicodeassist",
+        "ms-python.python"
     ]
 }
