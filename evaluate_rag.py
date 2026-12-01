@@ -119,7 +119,7 @@ def run_live_eval(
     """Invoke the running backend's /eval/rag endpoint and return the parsed report."""
     import requests
     
-    url = "http://localhost:8000/eval/rag"
+    url = "http://127.0.0.1:8000/eval/rag"
     payload = {
         "model": model,
         "retrieval_only": retrieval_only,

@@ -538,7 +538,7 @@ def _document_id(metadata: dict, source: str) -> str:
     explicit = _metadata_value(metadata, "document_id", "doc_id", "document", "source_id")
     if explicit:
         return str(explicit)
-    return os.path.basename(source) or source or "knowledge-base"
+    return os.path.basename(source.replace("\\", "/")) or source or "knowledge-base"
 
 
 def _citation_from_doc(doc, index: int, score: float | None = None) -> dict:

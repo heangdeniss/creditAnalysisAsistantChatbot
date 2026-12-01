@@ -1,4 +1,4 @@
-uvicorn app:app --host 0.0.0.0 --port 8001
+cd BACKEND && uvicorn app:app --host 0.0.0.0 --port 8000
 
 ## Data Source Credit risk 
 
@@ -9,7 +9,7 @@ https://www.kaggle.com/datasets/kreeshrajani/3k-conversations-dataset-for-chatbo
 ############## How to download model Llama 3.2 B1 Intrustor
 
 # Use venv
-python -m venv venv
+python3 -m venv venv
 # Activate venv
 # Linux / macOS / Git Bash:
 source venv/bin/activate
@@ -20,7 +20,7 @@ venv\Scripts\Activate.ps1
 pip install transformers torch huggingface_hub accelerate
 
 # Login Hugging face 
-huggingface-cli login .   and paste your hugging face token/ Need to be verify from hugging face and Meta 
+huggingface-cli login   and paste your hugging face token/ Need to be verify from hugging face and Meta
 
 ##### How to download model via terminal
 
@@ -28,7 +28,17 @@ python -c "
 from huggingface_hub import snapshot_download
 snapshot_download(
     repo_id='meta-llama/Llama-3.2-1B-Instruct',
-    local_dir='./model',
+    local_dir='./model/llama-1b',
+    local_dir_use_symlinks=False
+)
+"
+
+##### embedding model (used by chroma_loader)
+python -c "
+from huggingface_hub import snapshot_download
+snapshot_download(
+    repo_id='intfloat/multilingual-e5-base',
+    local_dir='./model/multilingual-e5-base',
     local_dir_use_symlinks=False
 )
 "
@@ -45,13 +55,14 @@ snapshot_download(
 
 ### voice transcibe download 
 
+python -c "
 from huggingface_hub import snapshot_download
-
 snapshot_download(
-    repo_id="openai/whisper-medium",
-    local_dir="./model/whisper-medium",
+    repo_id='openai/whisper-medium',
+    local_dir='./model/whisper-medium',
     local_dir_use_symlinks=False
 )
+"
 # Set WHISPER_MODEL_DIR if the model lives somewhere else.
 
 ##### BACKEND python packages requirement
@@ -73,8 +84,7 @@ langchain-huggingface
 sentence-transformers
 
 # Speech to text 
-
-Medium-whisper
+# (Whisper is loaded via transformers; no separate pip package needed)
 
 # ML models
 joblib
@@ -100,13 +110,13 @@ PDF command: pip install langchain-community langchain-huggingface langchain-tex
 
 
 ### create chroma_db 
-First run PDF_loader and Document_Loader
-so it will create chunk in chroma_db
+Start the backend, then POST documents to `/ingest`
+to create chunks in chroma_db.
 
 ## How to run websever 
 
 open Terminal1 locate to BACKEND then command: python app.py
-open terminal2 locate to Frontend then commnad: npm run dev
+open terminal2 locate to FRONTEND then commnad: npm run dev
 
 
 
