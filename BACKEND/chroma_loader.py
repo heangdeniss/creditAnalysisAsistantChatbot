@@ -32,7 +32,7 @@ def _env_int(*names: str, default: int, minimum: int = 0) -> int:
 _BASE        = os.path.dirname(__file__)
 CHROMA_DIR   = os.path.join(_BASE, "..", "chroma_db")
 COLLECTION   = "credit_risk_corpus"
-EMBED_MODEL  = "intfloat/multilingual-e5-base"
+EMBED_MODEL  = os.path.join(_BASE, "..", "model", "multilingual-e5-base")
 CHUNK_SIZE   = _env_int("RAG_CHUNK_SIZE", "CHUNK_SIZE", default=800, minimum=100)
 CHUNK_OVERLAP = _env_int("RAG_CHUNK_OVERLAP", "CHUNK_OVERLAP", default=120)
 if CHUNK_OVERLAP >= CHUNK_SIZE:

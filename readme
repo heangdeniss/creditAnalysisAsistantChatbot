@@ -10,9 +10,11 @@ https://www.kaggle.com/datasets/kreeshrajani/3k-conversations-dataset-for-chatbo
 
 # Use venv
 python -m venv venv
-# Active venv
-# git bash
-source venv/Scripts/activate
+# Activate venv
+# Linux / macOS / Git Bash:
+source venv/bin/activate
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
 
 ##### install packages requirement
 pip install transformers torch huggingface_hub accelerate
@@ -46,10 +48,11 @@ snapshot_download(
 from huggingface_hub import snapshot_download
 
 snapshot_download(
-    repo_id="openai/whisper-large-v3",
-    local_dir="E:/models/whisper-large-v3",
+    repo_id="openai/whisper-medium",
+    local_dir="./model/whisper-medium",
     local_dir_use_symlinks=False
 )
+# Set WHISPER_MODEL_DIR if the model lives somewhere else.
 
 ##### BACKEND python packages requirement
 

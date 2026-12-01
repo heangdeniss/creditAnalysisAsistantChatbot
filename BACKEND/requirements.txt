@@ -19,7 +19,7 @@ torch>=2.2
 # Vector store & embeddings
 langchain-chroma>=0.1
 langchain-huggingface>=0.0.3
-chromadb>=0.5
+chromadb>=1.0
 sentence-transformers>=3.0
 
 # ML models
@@ -31,3 +31,4 @@ shap>=0.44
 # Core
 pydantic>=2.6
 pytest>=8.0
+sacrebleu>=2.4

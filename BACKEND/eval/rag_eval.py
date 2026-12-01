@@ -17,6 +17,11 @@ import sys
 from time import perf_counter
 from typing import Any
 
+try:
+    import sacrebleu
+except ImportError:
+    sacrebleu = None
+
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_DIR))
@@ -169,6 +174,13 @@ def score_case(case: dict[str, Any], answer: str, chunks: list[dict], no_info: s
     relevance_score = _relevance_score(case, answer, chunks, no_info, keyword_recall)
     grounding_score = _grounding_score(case, answer, chunks, no_info, retrieval_hit)
 
+    chrf_score = 0.0
+    if sacrebleu is not None and not _abstained(answer, chunks, no_info):
+        expected_answer = str(case.get("expected_answer") or "")
+        reference = expected_answer if expected_answer else " ".join(str(c.get("text") or c.get("snippet") or "") for c in chunks)
+        if reference.strip() and answer.strip():
+            chrf_score = round(sacrebleu.corpus_chrf([answer], [[reference]]).score / 100.0, 4)
+
     passed = (
         relevance_score >= float(case.get("min_relevance", case.get("min_keyword_recall", 0.67)))
         and grounding_score >= float(case.get("min_grounding", 0.5))
@@ -180,6 +192,7 @@ def score_case(case: dict[str, Any], answer: str, chunks: list[dict], no_info: s
         "keyword_recall": keyword_recall,
         "relevance_score": relevance_score,
         "grounding_score": grounding_score,
+        "chrf_score": chrf_score,
         "retrieval_hit": retrieval_hit,
         "forbidden_hit": forbidden_hit,
         "abstention_ok": abstention_ok,
@@ -266,6 +279,7 @@ def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
         "fail_rate": round(sum(1 for r in results if not r["passed"]) / total, 4),
         "avg_relevance": round(sum(float(r["relevance_score"]) for r in results) / total, 4),
         "avg_grounding": round(sum(float(r["grounding_score"]) for r in results) / total, 4),
+        "avg_chrf": round(sum(float(r.get("chrf_score", 0.0)) for r in results) / total, 4),
         "retrieval_hit_rate": round(sum(1 for r in results if r["retrieval_hit"]) / total, 4),
         "avg_keyword_recall": round(sum(float(r["keyword_recall"]) for r in results) / total, 4),
         "abstention_accuracy": round(sum(1 for r in results if r["abstention_ok"]) / total, 4),
